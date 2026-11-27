@@ -28,6 +28,8 @@ jobs:
         uses: erlef/setup-beam@v1
         with:
           otp-version: ${{ matrix.otp }}
+      - name: Pre-Compile
+        run: sudo apt-get install -y libpam0g-dev
       - name: Download rebar3 from mother app
         run: wget https://github.com/OpenRiak/riak/raw/refs/heads/openriak-3.6/rebar3 && chmod +x rebar3
       - name: Compile
